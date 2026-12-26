@@ -64,6 +64,15 @@ while True:
     if user_input.lower() == "quit":
         break
 
+    if user_input.lower().startswith("/rapport "):
+        try:
+            level = int(user_input.split()[1])
+            worker.performance_state.set_rapport(level)
+            print(f"[Rapport set to {worker.performance_state.rapport}/10]")
+        except ValueError:
+            print("[Usage: /rapport 1-10]")
+            continue
+
     response = worker.answer(user_input)
 
     print(f"\n{circe.name}: {response}")
